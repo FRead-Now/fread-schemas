@@ -44,6 +44,22 @@ Versions before 4.0 predate this rule — every change was breaking, because the
 importer compared the version string for exact equality. They are listed with a
 `.0` minor for consistency.
 
+## 4.11
+
+`<illustration>` gained `ornamental`: `"true"` on an image that decorates the
+page rather than illustrating the work, such as a border, a printer's flower or
+a decorated initial (fread/fread-issues#776). An ornament is always drawn in
+the text and never listed in the reader's side panel; every other image follows
+the choice its reader made between the two. The attribute is separate from
+`role`, which says where the image sits: a headpiece or a tailpiece that shows a
+scene is not an ornament.
+
+The export writes it only when it is true. A file is the whole desired state, so
+an `<illustration>` without it is not an ornament, and importing one takes the
+mark off the image. An older file never holds it, and still imports as long as
+no image of the work is marked. Once one is, an older file is refused as stale,
+since it cannot say which.
+
 ## 4.10
 
 `knownBlockKind` gained `trailer`, and `knownDivisionKind` gained `colophon`,

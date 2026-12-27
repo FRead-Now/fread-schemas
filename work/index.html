@@ -50,12 +50,13 @@ footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--rule);
 <h1>fread work</h1>
 <p class="lede">The XML serialization of a work&#8217;s structure &mdash; divisions, blocks, anchors and illustrations. This page is the version history; the schemas themselves are linked below.</p>
 <h2>Current schema</h2>
-<span class="url">https://schema.fread.now/work/4.10/fread-work.xsd</span>
+<span class="url">https://schema.fread.now/work/4.11/fread-work.xsd</span>
 <p>Exports name this URL in <code>xsi:noNamespaceSchemaLocation</code>, so a validating editor fetches it with no setup and there is nothing to keep beside the file. The version a file was written against is on its root element as <code>export-schema</code>.</p>
 <h2>All versions</h2>
 <table>
 <tr><th>Version</th><th>Schema</th></tr>
-<tr><td class="v"><code>4.10</code> &nbsp;<span style="color:var(--muted)">current</span></td><td><a href="4.10/fread-work.xsd">fread-work.xsd</a></td></tr>
+<tr><td class="v"><code>4.11</code> &nbsp;<span style="color:var(--muted)">current</span></td><td><a href="4.11/fread-work.xsd">fread-work.xsd</a></td></tr>
+<tr><td class="v"><code>4.10</code></td><td><a href="4.10/fread-work.xsd">fread-work.xsd</a></td></tr>
 <tr><td class="v"><code>4.9</code></td><td><a href="4.9/fread-work.xsd">fread-work.xsd</a></td></tr>
 <tr><td class="v"><code>4.8</code></td><td><a href="4.8/fread-work.xsd">fread-work.xsd</a></td></tr>
 <tr><td class="v"><code>4.7</code></td><td><a href="4.7/fread-work.xsd">fread-work.xsd</a></td></tr>
@@ -75,6 +76,9 @@ footer { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--rule);
 <p>The <code>export-state</code> an import checks a file against fingerprints the work, not the build that wrote it: the version stamp and the comment at the head of the file are left out, so an older minor&#39;s export of a work that has not changed since still imports. One version difference does move it, deliberately: a minor that adds an attribute to the export changes the fingerprint of every work holding a value for it, and an older file of such a work is refused as stale, since it cannot carry the value. (Until 2026-10-11 the stamp was in the fingerprint, so every minor bump refused every export in flight; changing the fingerprint refused them once more. <code>fread/fread-issues#564</code>.)</p>
 <p>A consequence worth stating: the published <code>.../work/&lt;major&gt;/</code> alias always serves the newest schema in that major line, and because minors are additive it still validates every older file in the line. The exact <code>&lt;major&gt;.&lt;minor&gt;/</code> URL is what an export stamps, so a file always names the schema it was actually written against.</p>
 <p>Versions before 4.0 predate this rule — every change was breaking, because the importer compared the version string for exact equality. They are listed with a <code>.0</code> minor for consistency.</p>
+<h2>4.11</h2>
+<p><code>&lt;illustration&gt;</code> gained <code>ornamental</code>: <code>&#34;true&#34;</code> on an image that decorates the page rather than illustrating the work, such as a border, a printer&#39;s flower or a decorated initial (fread/fread-issues#776). An ornament is always drawn in the text and never listed in the reader&#39;s side panel; every other image follows the choice its reader made between the two. The attribute is separate from <code>role</code>, which says where the image sits: a headpiece or a tailpiece that shows a scene is not an ornament.</p>
+<p>The export writes it only when it is true. A file is the whole desired state, so an <code>&lt;illustration&gt;</code> without it is not an ornament, and importing one takes the mark off the image. An older file never holds it, and still imports as long as no image of the work is marked. Once one is, an older file is refused as stale, since it cannot say which.</p>
 <h2>4.10</h2>
 <p><code>knownBlockKind</code> gained <code>trailer</code>, and <code>knownDivisionKind</code> gained <code>colophon</code>, both for the Bodleian First Folio (fread/fread-issues#739). A <code>trailer</code> is a closing title set at the end of what it closes: FINIS at a play&#39;s end, or &#34;Finis Actus primus&#34; after an act. The name is TEI&#39;s own for exactly this, which is why the drama vocabulary took it rather than a coined one. A <code>colophon</code> is the printer&#39;s closing statement of who printed the book, where and when, which the Folio sets after <em>Cymbeline</em>. The parser emits both, and an older file never holds either.</p>
 <h2>4.9</h2>
